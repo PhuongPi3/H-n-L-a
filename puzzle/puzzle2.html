@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Puzzle 2 - Giải mã</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="puzzle-container">
+    <h2>🔐 Puzzle 2: Giải mã đoạn văn</h2>
+<small><em>Gợi ý: Văn bản được mã hoá bằng Base64. Bạn có thể dùng công cụ ngoài để giải mã.</em></small>
+
+    <p>Dữ liệu bị mã hóa:</p>
+    <pre id="encoded">Q2h1bmcgdHJpIGtow7RuZyBo4buNYyBjaGkgYsOqbiB2w6AgZ2lhIHTDrWNoLCBtw6F1IGxhIHF1YW4gY2FjaCBt4bqhaSBuaOG7hy4=</pre>
+
+    <p>Nhập văn bản sau khi giải mã:</p>
+    <textarea id="user-input" placeholder="Nhập kết quả giải mã tại đây..."></textarea>
+    <br>
+    <button onclick="checkAnswer()">Gửi</button>
+
+    <div id="message" class="hidden"></div>
+  </div>
+
+  <script src="puzzle2.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computer Error: System Recovery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 🔥 Intro Video Section -->
+  <div id="intro-container">
+    <video id="intro-video" autoplay muted>
+      <source src="assets/g1.mp4" type="video/mp4">
+      Trình duyệt của bạn không hỗ trợ video.
+    </video>
+    <button id="skip-btn">Skip</button>
+  </div>
+
+  <!-- 🎮 Game Main Interface -->
+  <div id="game-container" class="hidden">
+    <!-- Video Sequence Stage -->
+    <div class="game-stage" id="video-sequence-stage">
+      <div class="video-sequence-container">
+        <h2>System Error Story</h2>
+        <video id="story-video" autoplay muted>
+          <source src="assets/g2.mp4" type="video/mp4">
+        </video>
+        <button id="next-video-btn" class="story-btn">Continue Story</button>
+      </div>
+    </div>
+
+    <!-- Wire Connection Puzzle -->
+    <div class="game-stage hidden" id="wire-puzzle-stage">
+      <div class="puzzle-container">
+        <h2>🔌 Wire Connection Puzzle</h2>
+        <p>Connect the wires to restore system communication...</p>
+        <div class="wire-grid">
+          <div class="wire-node" data-word="SYSTEM" data-x="1" data-y="1">SYSTEM</div>
+          <div class="wire-node" data-word="ERROR" data-x="2" data-y="1">ERROR</div>
+          <div class="wire-node" data-word="RECOVERY" data-x="3" data-y="1">RECOVERY</div>
+          <div class="wire-node" data-word="FIX" data-x="1" data-y="2">FIX</div>
+          <div class="wire-node" data-word="REPAIR" data-x="2" data-y="2">REPAIR</div>
+          <div class="wire-node" data-word="RESTORE" data-x="3" data-y="2">RESTORE</div>
+        </div>
+        <div class="wire-connections"></div>
+        <button id="check-wires" class="puzzle-btn">Check Connections</button>
+        <button id="reset-wires" class="puzzle-btn">Reset</button>
+      </div>
+    </div>
+
+    <!-- Success Video Stage -->
+    <div class="game-stage hidden" id="success-video-stage">
+      <div class="video-success-container">
+        <h2>System Recovery Initiated</h2>
+        <video id="success-video" autoplay muted>
+          <source src="assets/g4.mp4" type="video/mp4">
+        </video>
+        <button id="enter-game-space-btn" class="story-btn">Enter Game Space</button>
+      </div>
+    </div>
+
+    <!-- Game Space with Multiple Challenges -->
+    <div class="game-stage hidden" id="game-space-stage">
+      <div class="game-space-container">
+        <h1>🎮 Game Space</h1>
+        <p>Complete all challenges to fully restore the system...</p>
+        
+        <div class="challenge-grid">
+          <!-- Puzzle 1: Map Assembly -->
+          <div class="challenge-card" id="puzzle1-card">
+            <h3>🧩 Puzzle 1: Map Assembly</h3>
+            <p>Assemble the tunnel map pieces</p>
+            <button class="challenge-btn" onclick="openMapAssembly()">Start</button>
+          </div>
+
+          <!-- Puzzle 2: Code Decoding -->
+          <div class="challenge-card" id="puzzle2-card">
+            <h3>🔐 Puzzle 2: Code Decoding</h3>
+            <p>Decode the secret message</p>
+            <button class="challenge-btn" onclick="openPuzzle2()">Start</button>
+          </div>
+
+          <!-- Puzzle 3: Tunnel Maze -->
+          <div class="challenge-card" id="puzzle3-card">
+            <h3>🚇 Puzzle 3: Tunnel Maze</h3>
+            <p>Navigate through the digital tunnel</p>
+            <button class="challenge-btn" onclick="openPuzzle3()">Start</button>
+          </div>
+        </div>
+
+        <div class="progress-indicator">
+          <div class="progress-item" id="puzzle1-progress">🧩</div>
+          <div class="progress-item" id="puzzle2-progress">🔐</div>
+          <div class="progress-item" id="puzzle3-progress">🚇</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Assembly Game -->
+    <div class="game-stage hidden" id="map-assembly-stage">
+      <div class="map-assembly-container">
+        <h2>🧩 Tunnel Map Assembly</h2>
+        <p>Drag and drop the map pieces to reconstruct the tunnel system...</p>
+        
+        <div class="map-game-area">
+          <!-- Target Grid (3x3) -->
+          <div class="target-section">
+            <h3>Assembly Area</h3>
+            <div class="target-grid" id="target-grid">
+              <!-- 9 slots will be created by JavaScript -->
+            </div>
+          </div>
+          
+          <!-- Piece Pool -->
+          <div class="piece-section">
+            <h3>Map Pieces</h3>
+            <div class="piece-pool" id="piece-pool">
+              <!-- 9 pieces will be created by JavaScript -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="map-controls">
+          <button id="reset-map" class="puzzle-btn">Reset Puzzle</button>
+          <button id="back-to-game-space-map" class="puzzle-btn">Back to Game Space</button>
+        </div>
+        
+        <div id="map-message" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="game-stage hidden" id="victory-stage">
+      <div class="victory-container">
+        <h1>🎉 SYSTEM FULLY RECOVERED! 🎉</h1>
+        <p>Congratulations! You've successfully completed all challenges.</p>
+        <div class="completion-stats">
+          <div class="stat">🧩 Puzzle 1: Map Assembly - Completed</div>
+          <div class="stat">🔐 Puzzle 2: Code Decoding - Completed</div>
+          <div class="stat">🚇 Puzzle 3: Tunnel Maze - Completed</div>
+        </div>
+        <button id="restart-game" class="puzzle-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
